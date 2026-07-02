@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ---------------- Fonts ---------------- */
+
+@font-face {
+  font-family: "Vazir";
+  src: url("/fonts/Vazir.woff2") format("woff2"),
+       url("/fonts/Vazir.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tanha";
+  src: url("/fonts/Tanha.woff2") format("woff2"),
+       url("/fonts/Tanha.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------- Theme ---------------- */
+
+@theme {
+  /* Fonts */
+  --font-vazir: "Vazir", sans-serif;
+  --font-tanha: "Tanha", sans-serif;
+
+  /* Colors */
+  --color-ink: #1f2937;
+  --color-gold: #c7a46a;
+
+  /* Shadows */
+  --shadow-luxury: 0 15px 40px rgba(31, 41, 55, 0.12);
+}
+
+/* ---------------- Base ---------------- */
+
+:root {
+  color: var(--color-ink);
+  background: #fdf8f6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  direction: rtl;
+  font-family: var(--font-vazir);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #e8d9d2;
+  color: var(--color-ink);
+}
+
+/* ---------------- Components ---------------- */
+
+@layer components {
+
+  .section {
+    @apply px-0 py-20;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+
+    background-color: var(--color-ink);
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .primary-button:hover {
+    background-color: var(--color-gold);
+  }
+
+  .primary-button:focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  .secondary-button {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-3 text-sm font-bold backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+
+    color: var(--color-ink);
+    border-color: rgb(31 41 55 / 12%);
+    background: rgb(255 255 255 / 58%);
+  }
+
+  .secondary-button:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .secondary-button:focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  .icon-button {
+    @apply grid h-11 w-11 place-items-center rounded-full transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+
+    background: rgb(255 255 255 / 60%);
+    color: rgb(31 41 55 / 72%);
+  }
+
+  .icon-button:hover {
+    background: var(--color-ink);
+    color: white;
+  }
+
+  .icon-button:focus-visible {
+    outline-color: var(--color-gold);
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (min-width: 640px) {
+  .section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* ---------------- Accessibility ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
