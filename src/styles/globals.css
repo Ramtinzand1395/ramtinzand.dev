@@ -1,0 +1,97 @@
+@import '@fontsource/vazirmatn/400.css';
+@import '@fontsource/vazirmatn/500.css';
+@import '@fontsource/vazirmatn/700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-vazir: 'Vazirmatn', 'Vazir', sans-serif;
+  --color-primary: #00e5ff;
+  --color-secondary: #7c3aed;
+  --color-accent: #06ffa5;
+  --color-pink: #ff5fd2;
+  --color-ink: #050816;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  direction: rtl;
+  color: rgba(255, 255, 255, 0.9);
+  background: #050816;
+  font-family: var(--font-vazir);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: #050816;
+  background: #00e5ff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #00e5ff, #7c3aed);
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 20px 80px rgba(0, 229, 255, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  content: '';
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.8), rgba(124, 58, 237, 0.4), rgba(255, 95, 210, 0.65));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.55);
+}

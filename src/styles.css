@@ -22,30 +22,16 @@
 
 /* ---------------- Theme ---------------- */
 
+
 @theme {
-  /* Fonts */
-  --font-vazir: "Vazir", sans-serif;
+  /* --font-vazir: 'Vazirmatn', 'Vazir', sans-serif; */
+   --font-vazir: "Vazir", sans-serif;
   --font-tanha: "Tanha", sans-serif;
-
-  /* Colors */
-  --color-ink: #1f2937;
-  --color-gold: #c7a46a;
-
-  /* Shadows */
-  --shadow-luxury: 0 15px 40px rgba(31, 41, 55, 0.12);
-}
-
-/* ---------------- Base ---------------- */
-
-:root {
-  color: var(--color-ink);
-  background: #fdf8f6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-primary: #00e5ff;
+  --color-secondary: #7c3aed;
+  --color-accent: #06ffa5;
+  --color-pink: #ff5fd2;
+  --color-ink: #050816;
 }
 
 * {
@@ -59,95 +45,75 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100vh;
   direction: rtl;
+  color: rgba(255, 255, 255, 0.9);
+  background: #050816;
   font-family: var(--font-vazir);
 }
 
-img {
-  display: block;
-  max-width: 100%;
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 ::selection {
-  background: #e8d9d2;
-  color: var(--color-ink);
+  color: #050816;
+  background: #00e5ff;
 }
 
-/* ---------------- Components ---------------- */
-
-@layer components {
-
-  .section {
-    @apply px-0 py-20;
-  }
-
-  .primary-button {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
-
-    background-color: var(--color-ink);
-    box-shadow: var(--shadow-luxury);
-  }
-
-  .primary-button:hover {
-    background-color: var(--color-gold);
-  }
-
-  .primary-button:focus-visible {
-    outline-color: var(--color-gold);
-  }
-
-  .secondary-button {
-    @apply inline-flex min-h-12 items-center justify-center rounded-full border px-7 py-3 text-sm font-bold backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
-
-    color: var(--color-ink);
-    border-color: rgb(31 41 55 / 12%);
-    background: rgb(255 255 255 / 58%);
-  }
-
-  .secondary-button:hover {
-    color: var(--color-gold);
-    border-color: var(--color-gold);
-  }
-
-  .secondary-button:focus-visible {
-    outline-color: var(--color-gold);
-  }
-
-  .icon-button {
-    @apply grid h-11 w-11 place-items-center rounded-full transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
-
-    background: rgb(255 255 255 / 60%);
-    color: rgb(31 41 55 / 72%);
-  }
-
-  .icon-button:hover {
-    background: var(--color-ink);
-    color: white;
-  }
-
-  .icon-button:focus-visible {
-    outline-color: var(--color-gold);
-  }
+::-webkit-scrollbar {
+  width: 10px;
 }
 
-/* ---------------- Responsive ---------------- */
-
-@media (min-width: 640px) {
-  .section {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-  }
+::-webkit-scrollbar-track {
+  background: #050816;
 }
 
-/* ---------------- Accessibility ---------------- */
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #00e5ff, #7c3aed);
+}
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 20px 80px rgba(0, 229, 255, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  content: '';
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.8), rgba(124, 58, 237, 0.4), rgba(255, 95, 210, 0.65));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.55);
 }
