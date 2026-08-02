@@ -1,9 +1,10 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
-import { navItems } from '../constants/site';
-import { useActiveSection } from '../hooks/useActiveSection';
-import { cn } from '../utils/cn';
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import { navItems } from "../constants/site";
+import { useActiveSection } from "../hooks/useActiveSection";
+import { cn } from "../utils/cn";
+import Logo from "../assets/logo.png";
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -14,15 +15,21 @@ export const Navbar = () => {
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: 'easeOut' }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
       className="fixed inset-x-0 top-4 z-50 px-4"
     >
       <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-3xl px-4 py-3 shadow-[0_12px_50px_rgba(0,0,0,.25)]">
-        <a href="#home" className="focus-ring flex items-center gap-3 rounded-2xl" aria-label="رفتن به خانه">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-primary to-secondary font-black text-ink shadow-[0_0_30px_rgba(0,229,255,.28)]">
-            ر
+        <a
+          href="#home"
+          className="focus-ring flex items-center gap-3 rounded-2xl"
+          aria-label="رفتن به خانه"
+        >
+          <span className="grid h-11 w-11 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary font-black text-ink shadow-[0_0_30px_rgba(0,229,255,.28)]">
+            <img src={Logo} alt="لوگوی رامتین زند" className="h-full w-full object-cover" loading="eager" />
           </span>
-          <span className="hidden text-sm font-bold text-white sm:block">رامتین زند</span>
+          <span className="hidden text-sm font-bold text-white sm:block">
+            رامتین زند
+          </span>
         </a>
         <div className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
@@ -30,8 +37,9 @@ export const Navbar = () => {
               key={item.href}
               href={item.href}
               className={cn(
-                'focus-ring rounded-2xl px-4 py-2 text-sm text-white/68 transition-all duration-500 hover:bg-white/7 hover:text-primary',
-                active === item.href && 'bg-primary/10 text-primary shadow-[0_0_25px_rgba(0,229,255,.14)]',
+                "focus-ring rounded-2xl px-4 py-2 text-sm text-white/68 transition-all duration-500 hover:bg-white/7 hover:text-primary",
+                active === item.href &&
+                  "bg-primary/10 text-primary shadow-[0_0_25px_rgba(0,229,255,.14)]",
               )}
             >
               {item.label}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, Sparkles } from 'lucide-react';
-import profile from '../assets/profile.svg';
+import { ArrowDown, MessageCircle, Sparkles } from 'lucide-react';
+import HeroIMG from '../assets/Hero.png';
 import { fadeScale, fadeUp, staggerContainer } from '../animations/variants';
 import { GradientButton } from '../components/GradientButton';
 import { GlassCard } from '../components/GlassCard';
@@ -21,12 +21,12 @@ export const Hero = () => (
         </span>
       </motion.h1>
       <motion.p variants={fadeUp} className="mt-6 max-w-2xl text-lg leading-9 text-white/68">
-        توسعه‌دهنده فول‌استک با تمرکز روی React، Node.js و طراحی رابط‌های شیشه‌ای، سریع و مقیاس‌پذیر برای برندهای مدرن.
+       توسعه‌دهنده فول‌استک با تخصص در React، Next.js و Node.js؛ طراح و توسعه‌دهنده وب‌سایت‌ها و وب‌اپلیکیشن‌های سریع، مقیاس‌پذیر و مدرن با رابط‌های کاربری چشم‌نواز.
       </motion.p>
       <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
         <GradientButton href="#contact">
-          <Download size={18} />
-          Resume
+          <MessageCircle size={18} />
+          شروع همکاری
         </GradientButton>
         <GradientButton href="#projects" variant="ghost">
           مشاهده نمونه کارها
@@ -52,7 +52,7 @@ export const Hero = () => (
           animate={{ scale: [1, 1.22, 1], rotate: [0, 12, 0] }}
           transition={{ duration: 5, repeat: Infinity }}
         />
-        <img src={profile} alt="تصویر پروفایل رامتین زند" className="relative z-10 h-auto w-full rounded-[1.6rem]" loading="eager" />
+        <img src={HeroIMG} alt="تصویر پروفایل رامتین زند" className="relative z-10 h-auto w-full rounded-[1.6rem]" loading="eager" />
         <div className="absolute bottom-8 left-8 z-20 rounded-2xl border border-white/10 bg-ink/70 px-4 py-3 backdrop-blur-xl">
           <p className="text-xs text-white/55">Specialized in</p>
           <p className="font-bold text-primary">React + Node.js</p>

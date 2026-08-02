@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import profile from '../assets/profile.svg';
+import profile from '../assets/About.png';
 import { fadeUp, staggerContainer } from '../animations/variants';
 import { GlassCard } from '../components/GlassCard';
 import { Section } from '../components/Section';
@@ -14,7 +14,7 @@ export const About = () => (
   >
     <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
       <GlassCard variants={fadeUp} className="overflow-hidden">
-        <img src={profile} alt="پرتره رامتین زند" className="mx-auto max-h-[430px] w-full rounded-3xl object-cover" loading="lazy" />
+        <img src={profile} alt="پرتره رامتین زند" className="mx-auto max-h-[530px] w-full rounded-3xl object-cover" loading="lazy" />
       </GlassCard>
       <GlassCard variants={fadeUp}>
         <p className="text-base leading-9 text-white/68">

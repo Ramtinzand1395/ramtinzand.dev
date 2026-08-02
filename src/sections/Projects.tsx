@@ -10,7 +10,7 @@ import { projects } from '../data/portfolio';
 import type { Project } from '../types/portfolio';
 import { cn } from '../utils/cn';
 
-const filters = ['همه', 'وب اپلیکیشن', 'فروشگاه', 'داشبورد'] as const;
+const filters = ['همه', 'وب اپلیکیشن', 'فروشگاه'] as const;
 type Filter = (typeof filters)[number];
 
 export const Projects = () => {
@@ -19,7 +19,7 @@ export const Projects = () => {
   const filteredProjects = useMemo(() => (filter === 'همه' ? projects : projects.filter((project) => project.category === filter)), [filter]);
 
   return (
-    <Section id="projects" eyebrow="Featured Projects" title="نمونه‌کارهای منتخب با حس Premium UI" description="پروژه‌هایی با کارت‌های شناور، فیلتر، Modal، Border Glow و تعاملات نرم برای نمایش حرفه‌ای‌تر.">
+    <Section id="projects" eyebrow="Featured Projects" title="نمونه‌کارهای منتخب" description="گزیده‌ای از پروژه‌های واقعی که با تمرکز بر سرعت، تجربه کاربری و کیفیت تولید طراحی و توسعه داده‌ام. برای دیدن جزئیات هر پروژه روی کارت آن کلیک کنید.">
       <div className="mb-8 flex flex-wrap justify-center gap-3">
         {filters.map((item) => (
           <button
