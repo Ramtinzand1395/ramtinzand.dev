@@ -23,9 +23,9 @@ export const Footer = () => (
           );
         })}
       </div>
-      <a href="mailto:hello@ramtinzand.dev" className="focus-ring inline-flex items-center gap-2 rounded-2xl text-sm text-white/65 hover:text-primary">
+      <a href="mailto:ramtinzand.dev@gmail.comv" className="focus-ring inline-flex items-center gap-2 rounded-2xl text-sm text-white/65 hover:text-primary">
         <Mail size={16} />
-        hello@ramtinzand.dev
+       ramtinzand.dev@gmail.com
       </a>
     </div>
   </footer>

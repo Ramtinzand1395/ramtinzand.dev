@@ -272,5 +272,5 @@ export const socialLinks = [
   { label: "LinkedIn", href: "https://linkedin.com/", icon: FaLinkedin },
   { label: "Telegram", href: "https://t.me/", icon: FaTelegram },
   { label: "Instagram", href: "https://instagram.com/", icon: FaInstagram },
-  { label: "Email", href: "mailto:hello@ramtinzand.dev", icon: Code2 },
+  { label: "Email", href: "mailto:ramtinzand.dev@gmail.com", icon: Code2 },
 ];

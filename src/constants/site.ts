@@ -5,7 +5,7 @@ export const siteConfig = {
   title: 'برنامه نویس Full Stack',
   roles: ['React Developer', 'Node.js Developer'],
   url: 'https://ramtinzand.dev',
-  email: 'hello@ramtinzand.dev',
+  email: 'ramtinzand.dev@gmail.com',
   description:
     'پورتفولیوی رامتین زند، توسعه‌دهنده فول‌استک متخصص React، Node.js و طراحی تجربه‌های دیجیتال مدرن.',
 };
